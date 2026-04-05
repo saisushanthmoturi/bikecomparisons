@@ -1,11 +1,9 @@
-# 🏍️ MotoCompare — Advanced 3D Bike Comparison Tool
+# 🏍️ MotoCompare 
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen.svg)](https://saisushanthmoturi.github.io/bikecomparisons/)
-[![Dataset](https://img.shields.io/badge/Dataset-19k_Bikes-orange.svg)](https://www.kaggle.com/datasets/saisushanthmoturi/all-bikez-curated)
+
 
 **MotoCompare** is a premium, data-driven web application designed for motorcycle enthusiasts to compare any number of bikes side-by-side with professional-grade analysis and a stunning 3D interactive interface.
 
-![Hero Preview](premium_bike_3d_hero_1775396508850.png)
 
 ## ✨ Key Features
 
