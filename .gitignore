@@ -1,0 +1,5 @@
+.DS_Store
+*.log
+node_modules/
+# Optional: exclude the raw archive to keep repo size small
+# archive (2)/

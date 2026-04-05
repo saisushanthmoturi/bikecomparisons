@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoCompare — Advanced Bike Comparison Tool</title>
+  <meta name="description"
+    content="Compare any number of motorcycles and scooters side by side. Full specs, ratings, value-for-money analysis, and expert reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background particles -->
+  <div id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏍️</span>
+        <span class="logo-text">Moto<span class="logo-accent">Compare</span></span>
+      </div>
+      <nav class="nav">
+        <a href="#compare" class="nav-link active">Compare</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      19,000+ bikes in database
+    </div>
+    <h1 class="hero-title">
+      Compare Bikes<br />
+      <span class="gradient-text">Like a Pro</span>
+    </h1>
+    <p class="hero-subtitle">
+      Select any number of motorcycles or scooters and get an in-depth spec comparison,
+      value-for-money analysis, community reviews, and an expert score out of 100.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <span class="stat-num" id="stat-bikes">19,194</span>
+        <span class="stat-label">Bikes</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num" id="stat-brands">453</span>
+        <span class="stat-label">Brands</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">27</span>
+        <span class="stat-label">Spec Fields</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Compare Section -->
+  <main class="main" id="compare">
+    <!-- Search & Selection Panel -->
+    <section class="panel glass-card" id="selection-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <span class="panel-icon">🔍</span>
+          Select Bikes to Compare
+        </h2>
+        <div class="panel-actions">
+          <button class="btn btn-ghost" id="clear-all-btn" onclick="clearAll()">Clear All</button>
+          <button class="btn btn-primary" id="compare-btn" onclick="startComparison()" disabled>
+            <span>Compare Now</span>
+            <span class="btn-badge" id="compare-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-container">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="bike-search" class="search-input"
+            placeholder="Search by brand or model (e.g. Honda Activa, KTM Duke 390...)" autocomplete="off" />
+          <button class="btn btn-sm btn-primary" id="add-btn" onclick="addSelectedBike()" disabled>Add Bike</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" style="display:none;"></div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <select class="filter-select" id="filter-category" onchange="applyFilters()">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Brand</label>
+          <select class="filter-select" id="filter-brand" onchange="applyFilters()">
+            <option value="">All Brands</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Year Range</label>
+          <select class="filter-select" id="filter-year" onchange="applyFilters()">
+            <option value="">All Years</option>
+            <option value="2020">2020–2025</option>
+            <option value="2015">2015–2019</option>
+            <option value="2010">2010–2014</option>
+            <option value="2005">2005–2009</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Min Rating</label>
+          <select class="filter-select" id="filter-rating" onchange="applyFilters()">
+            <option value="">Any Rating</option>
+            <option value="4">4+ ⭐</option>
+            <option value="3.5">3.5+ ⭐</option>
+            <option value="3">3+ ⭐</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Selected Bikes Tray -->
+      <div class="selected-tray" id="selected-tray">
+        <p class="tray-hint">Search and add bikes above to build your comparison list…</p>
+      </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loading-overlay" style="display:none;">
+      <div class="loader">
+        <div class="loader-ring"></div>
+        <p class="loader-text">Analysing bikes…</p>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <section id="results" style="display:none;">
+      <!-- Sub-nav tabs -->
+      <div class="results-tabs">
+        <button class="tab-btn active" onclick="showTab('specs')" data-tab="specs">📊 Spec Table</button>
+        <button class="tab-btn" onclick="showTab('analysis')" data-tab="analysis">💡 Analysis</button>
+        <button class="tab-btn" onclick="showTab('reviews')" data-tab="reviews">⭐ Reviews</button>
+        <button class="tab-btn" onclick="showTab('scores')" data-tab="scores">🎯 Scores</button>
+      </div>
+
+      <!-- Spec Comparison Table -->
+      <div class="tab-panel active" id="tab-specs">
+        <div class="table-wrap glass-card">
+          <div class="table-header">
+            <h2 class="panel-title"><span class="panel-icon">📊</span> Full Spec Comparison</h2>
+            <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+          <div class="table-scroll" id="spec-table-container"></div>
+        </div>
+      </div>
+
+      <!-- Analysis -->
+      <div class="tab-panel" id="tab-analysis">
+        <div class="analysis-grid" id="analysis-grid"></div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="tab-panel" id="tab-reviews">
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+
+      <!-- Scores -->
+      <div class="tab-panel" id="tab-scores">
+        <div class="scores-section glass-card" id="scores-section"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="about">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🏍️</span>
+        <span class="logo-text">Moto<span class="logo-accent">Compare</span></span>
+      </div>
+      <p class="footer-tagline">Powered by the All Bikes Curated Dataset · 19,000+ motorcycles</p>
+      <p class="footer-copy">© 2025 MotoCompare · Built with real bikez.com data</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
